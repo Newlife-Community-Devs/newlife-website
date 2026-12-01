@@ -27,7 +27,9 @@ const request = async <T>(path: string, init?: RequestInit): Promise<T> => {
     );
   }
 
-  return (await response.json()) as T;
+  // 204 No Content and other empty bodies cannot be parsed as JSON.
+  const text = await response.text();
+  return (text ? (JSON.parse(text) as T) : (undefined as T));
 };
 
 export const apiFetch = <T>(path: string, init?: RequestInit) =>

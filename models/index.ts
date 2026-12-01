@@ -6,8 +6,6 @@ export interface UserSession {
   name?: string;
   roles: string[];
   token: string;
-  refreshToken: string;
-  tokenExpiresAt: string;
   expires: string;
 }
 

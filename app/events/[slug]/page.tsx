@@ -12,16 +12,19 @@ export const generateMetadata = async ({
   const { slug } = await params;
   let title = "Event | Newlife Community Baptist Church";
 
-  try {
-    const response = await fetch(`${API_BASE_URL}/api/v1/events/${slug}`, {
-      next: { revalidate: 300 },
-    });
-    if (response.ok) {
-      const event = (await response.json()) as { title: string };
-      title = `${event.title} | Newlife Community Baptist Church`;
+  if (/^[a-z0-9-]+$/i.test(slug)) {
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/api/v1/events/${encodeURIComponent(slug)}`,
+        { next: { revalidate: 300 } },
+      );
+      if (response.ok) {
+        const event = (await response.json()) as { title: string };
+        title = `${event.title} | Newlife Community Baptist Church`;
+      }
+    } catch {
+      // keep the default title
     }
-  } catch {
-    // keep the default title
   }
 
   return { title };

@@ -101,9 +101,10 @@ const Dashboard = () => {
 
 
   useEffect(() => {
+    if (!session?.token) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     loadData();
-  }, [loadData]);
+  }, [loadData, session?.token]);
 
   const handleApprove = async (request: PrayerRequest) => {
     try {
@@ -118,9 +119,12 @@ const Dashboard = () => {
 
       if (response.ok) {
         await loadData();
+      } else {
+        setError("Failed to mark the prayer as answered. Please try again.");
       }
     } catch (err) {
       console.error("Failed to mark prayer answered:", err);
+      setError("Failed to mark the prayer as answered. Please try again.");
     }
   };
 
@@ -133,9 +137,12 @@ const Dashboard = () => {
 
       if (response.ok) {
         await loadData();
+      } else {
+        setError("Failed to delete the prayer. Please try again.");
       }
     } catch (err) {
       console.error("Failed to delete prayer:", err);
+      setError("Failed to delete the prayer. Please try again.");
     }
   };
 

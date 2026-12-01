@@ -13,14 +13,24 @@ const formatDateTime = (iso: string) =>
     minute: "2-digit",
   });
 
+// Event slugs are generated as lowercase letters, digits and dashes.
+// Anything else can never match a real event, and rejecting it prevents
+// path or query manipulation via decoded URL segments.
+const isValidSlug = (slug: string) => /^[a-z0-9-]+$/i.test(slug);
+
 const EventDetail = async ({ slug }: { slug: string }) => {
+  if (!isValidSlug(slug)) {
+    notFound();
+  }
+
+  const encodedSlug = encodeURIComponent(slug);
   let event: PublicEvent | null = null;
   let ticketTypes: PublicTicketType[] = [];
   let loadError = false;
 
   try {
     const response = await fetch(
-      `${API_BASE_URL}/api/v1/events/${slug}`,
+      `${API_BASE_URL}/api/v1/events/${encodedSlug}`,
       { next: { revalidate: 300 } },
     );
     if (response.ok) {
@@ -33,7 +43,7 @@ const EventDetail = async ({ slug }: { slug: string }) => {
   if (event?.ticketingEnabled) {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/api/v1/events/${slug}/ticket-types`,
+        `${API_BASE_URL}/api/v1/events/${encodedSlug}/ticket-types`,
         { next: { revalidate: 300 } },
       );
       if (response.ok) {

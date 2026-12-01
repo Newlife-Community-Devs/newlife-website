@@ -16,6 +16,7 @@ import type {
 
 const PAGE_SIZE = 24;
 const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
 const formatSize = (bytes: number | null) => {
   if (bytes === null) return "—";
@@ -98,6 +99,10 @@ const MediaAdmin = () => {
     if (!file) return;
     if (!ACCEPTED_TYPES.includes(file.type)) {
       setError("Only JPEG, PNG and WebP images are allowed.");
+      return;
+    }
+    if (file.size > MAX_FILE_BYTES) {
+      setError("Images must be 5 MB or smaller.");
       return;
     }
 

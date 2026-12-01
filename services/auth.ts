@@ -23,6 +23,19 @@ interface ApiLoginResponse {
   user: ApiUser;
 }
 
+// The object authorize() hands to the jwt callback. This stays server-
+// side only: its refreshToken/tokenExpiresAt never reach the browser
+// session (see the session callback below).
+interface AuthenticatedUser {
+  id: string;
+  email: string;
+  name?: string;
+  roles: string[];
+  token: string;
+  refreshToken: string;
+  tokenExpiresAt: string;
+}
+
 const REFRESH_SKEW_MS = 30_000;
 
 async function refreshSession(
@@ -95,7 +108,7 @@ export const AuthOptions: NextAuthOptions = {
             token: data.accessToken,
             refreshToken: data.refreshToken,
             tokenExpiresAt: data.accessTokenExpiresAt,
-          } as User;
+          } as unknown as User;
         } catch (error) {
           console.error("Auth error:", error);
           return null;
@@ -106,7 +119,7 @@ export const AuthOptions: NextAuthOptions = {
   callbacks: {
     async jwt({ user, token }) {
       if (user) {
-        const authenticated = user as unknown as UserSession;
+        const authenticated = user as unknown as AuthenticatedUser;
         token.accessToken = authenticated.token;
         token.refreshToken = authenticated.refreshToken;
         token.tokenExpiresAt = authenticated.tokenExpiresAt;
@@ -148,8 +161,6 @@ export const AuthOptions: NextAuthOptions = {
         name: token.name as string,
         roles: (token.roles as string[]) ?? [],
         token: token.accessToken as string,
-        refreshToken: token.refreshToken as string,
-        tokenExpiresAt: token.tokenExpiresAt as string,
         expires: session.expires,
       } as typeof session;
     },
