@@ -131,6 +131,8 @@ Run `pnpm lint && pnpm build` before opening a pull request.
 | `/admin` | Public | Admin sign-in |
 | `/admin/dashboard` | Authenticated | Stats and prayer requests table |
 | `/admin/prayer-wall` | Authenticated | Prayer wall inside the admin shell |
+| `/admin/sermons` | Authenticated | Sermon episodes: RSS sync and visibility |
+| `/sermons` | Public | Sermon list with inline audio players |
 | `/api/auth/[...nextauth]` | — | NextAuth route handler |
 
 Legacy `/prayer-request/admin/*` URLs 308-redirect to their `/admin/*` equivalents (see `next.config.ts`).

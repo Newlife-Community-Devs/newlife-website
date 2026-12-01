@@ -227,8 +227,8 @@ const UpcomingSection = () => {
                   width: index === currentSlide ? 24 : 8,
                   backgroundColor:
                     index === currentSlide
-                      ? "var(--color-gold)"
-                      : "var(--color-muted)",
+                      ? "#ffd700"
+                      : "#6b7280",
                 }}
                 className="h-2 rounded-full"
                 aria-label={`Go to slide ${index + 1}`}

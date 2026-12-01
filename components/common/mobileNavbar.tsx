@@ -7,7 +7,7 @@ export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
   { label: "Ministries", href: "#" },
-  { label: "Sermons", href: "#" },
+  { label: "Sermons", href: "/sermons" },
   { label: "Events", href: "#" },
   { label: "Contact", href: "#" },
   { label: "Prayer Request", href: "/prayer-request" },

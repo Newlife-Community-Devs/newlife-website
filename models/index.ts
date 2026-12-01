@@ -30,6 +30,34 @@ export interface PagedResult<T> {
   totalPages: number;
   hasMore: boolean;
 }
+
+export interface SermonListItem {
+  id: string;
+  title: string;
+  summary: string | null;
+  audioUrl: string;
+  durationSeconds: number | null;
+  artworkUrl: string | null;
+  publishedAt: string;
+}
+
+export interface AdminSermon {
+  id: string;
+  title: string;
+  summary: string | null;
+  descriptionHtml: string | null;
+  audioUrl: string;
+  durationSeconds: number | null;
+  artworkUrl: string | null;
+  publishedAt: string;
+  isVisible: boolean;
+}
+
+export interface SermonSyncResult {
+  added: number;
+  updated: number;
+  total: number;
+}
 export interface Prayer {
   id: string;
   user: {

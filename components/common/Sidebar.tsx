@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Mic,
   X,
 } from "lucide-react";
 import { useState } from "react";
@@ -35,6 +36,12 @@ const menuItems: MenuItem[] = [
     icon: Handshake,
     text: "Prayers",
     href: "/admin/prayer-wall",
+  },
+  {
+    icon: Mic,
+    text: "Sermons",
+    href: "/admin/sermons",
+    roles: ["Admin", "ContentEditor"],
   },
 ];
 

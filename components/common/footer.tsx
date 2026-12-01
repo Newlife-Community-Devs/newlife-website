@@ -22,7 +22,7 @@ const Footer = () => {
                 { label: "Home", href: "/" },
                 { label: "About Us", href: "/about-us" },
                 { label: "Ministries", href: "#" },
-                { label: "Sermons", href: "#" },
+                { label: "Sermons", href: "/sermons" },
                 { label: "Stories", href: "#" },
                 { label: "Events", href: "#" },
                 { label: "Contact", href: "#" },
