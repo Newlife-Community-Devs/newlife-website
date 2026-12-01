@@ -8,5 +8,6 @@ export const config = {
     "/admin/prayer-wall",
     "/admin/sermons",
     "/admin/events",
+    "/admin/announcements",
   ],
 };

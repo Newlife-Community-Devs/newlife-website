@@ -7,6 +7,7 @@ import {
   Handshake,
   LayoutDashboard,
   LogOut,
+  Megaphone,
   Menu,
   Mic,
   X,
@@ -49,6 +50,12 @@ const menuItems: MenuItem[] = [
     text: "Events",
     href: "/admin/events",
     roles: ["Admin", "ContentEditor", "EventManager"],
+  },
+  {
+    icon: Megaphone,
+    text: "Announcements",
+    href: "/admin/announcements",
+    roles: ["Admin", "ContentEditor"],
   },
 ];
 

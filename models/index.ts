@@ -131,6 +131,26 @@ export interface TicketTypeUpsertPayload {
   salesEndAt?: string | null;
   isActive: boolean;
 }
+
+export interface Announcement {
+  id: string;
+  title: string;
+  body: string;
+  isPinned: boolean;
+  isPublished: boolean;
+  publishAt: string | null;
+  expiresAt: string | null;
+  createdAt: string;
+}
+
+export interface AnnouncementUpsertPayload {
+  title: string;
+  body: string;
+  isPinned: boolean;
+  isPublished: boolean;
+  publishAt?: string | null;
+  expiresAt?: string | null;
+}
 export interface Prayer {
   id: string;
   user: {
