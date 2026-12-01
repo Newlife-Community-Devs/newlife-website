@@ -134,6 +134,7 @@ Run `pnpm lint && pnpm build` before opening a pull request.
 | `/admin/sermons` | Authenticated | Sermon episodes: RSS sync and visibility |
 | `/admin/events` | Authenticated | Events: CRUD, publish, ticket types |
 | `/admin/announcements` | Authenticated | Announcements: CRUD with pinning and publish windows |
+| `/admin/media` | Authenticated | Media library: R2 uploads, search, delete |
 | `/sermons` | Public | Sermon list with inline audio players |
 | `/events` | Public | Published events list |
 | `/events/[slug]` | Public | Event detail with ticket information |

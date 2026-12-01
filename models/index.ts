@@ -151,6 +151,36 @@ export interface AnnouncementUpsertPayload {
   publishAt?: string | null;
   expiresAt?: string | null;
 }
+
+export interface MediaAsset {
+  id: string;
+  url: string;
+  key: string;
+  fileName: string;
+  contentType: string;
+  sizeBytes: number | null;
+  title: string | null;
+  altText: string | null;
+  createdAt: string;
+}
+
+export interface PresignedUpload {
+  url: string;
+  method: string;
+  headers: Record<string, string>;
+  key: string;
+  publicUrl: string;
+  expiresAt: string;
+}
+
+export interface RegisterMediaPayload {
+  key: string;
+  fileName: string;
+  contentType: string;
+  sizeBytes?: number | null;
+  title?: string | null;
+  altText?: string | null;
+}
 export interface Prayer {
   id: string;
   user: {

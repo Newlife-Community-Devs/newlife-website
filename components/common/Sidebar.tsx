@@ -5,6 +5,7 @@ import {
   ChevronsLeft,
   ChevronsRight,
   Handshake,
+  Image as ImageIcon,
   LayoutDashboard,
   LogOut,
   Megaphone,
@@ -55,6 +56,12 @@ const menuItems: MenuItem[] = [
     icon: Megaphone,
     text: "Announcements",
     href: "/admin/announcements",
+    roles: ["Admin", "ContentEditor"],
+  },
+  {
+    icon: ImageIcon,
+    text: "Media",
+    href: "/admin/media",
     roles: ["Admin", "ContentEditor"],
   },
 ];

@@ -9,5 +9,6 @@ export const config = {
     "/admin/sermons",
     "/admin/events",
     "/admin/announcements",
+    "/admin/media",
   ],
 };

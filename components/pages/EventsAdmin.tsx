@@ -9,6 +9,7 @@ import ConfirmDialog from "@/components/ui/admin/ConfirmDialog";
 import EmptyState from "@/components/ui/admin/EmptyState";
 import Pagination from "@/components/ui/admin/Pagination";
 import StatusBadge from "@/components/ui/admin/StatusBadge";
+import AssetPickerModal from "@/components/ui/admin/AssetPickerModal";
 import type {
   AdminEvent,
   AdminTicketType,
@@ -83,7 +84,6 @@ const toEventForm = (event: AdminEvent): EventFormState => ({
   isFeatured: event.isFeatured,
   ticketingEnabled: event.ticketingEnabled,
 });
-
 interface TicketTypeFormState {
   name: string;
   description: string;
@@ -142,6 +142,9 @@ const EventsAdmin = () => {
   const [eventForm, setEventForm] = useState<EventFormState>(emptyEventForm);
   const [slugEdited, setSlugEdited] = useState(false);
   const [savingEvent, setSavingEvent] = useState(false);
+  const [bannerMediaId, setBannerMediaId] = useState<string | null>(null);
+  const [bannerPreview, setBannerPreview] = useState<string | null>(null);
+  const [showAssetPicker, setShowAssetPicker] = useState(false);
 
   const [ticketTypeEvent, setTicketTypeEvent] = useState<AdminEvent | null>(null);
   const [editingTicketType, setEditingTicketType] =
@@ -207,6 +210,8 @@ const EventsAdmin = () => {
     setEditingEvent(null);
     setEventForm(emptyEventForm);
     setSlugEdited(false);
+    setBannerMediaId(null);
+    setBannerPreview(null);
     setShowEventModal(true);
   };
 
@@ -214,6 +219,8 @@ const EventsAdmin = () => {
     setEditingEvent(event);
     setEventForm(toEventForm(event));
     setSlugEdited(true);
+    setBannerMediaId(event.bannerMediaId);
+    setBannerPreview(event.bannerUrl);
     setShowEventModal(true);
   };
 
@@ -227,6 +234,7 @@ const EventsAdmin = () => {
         venue: eventForm.venue.trim() || null,
         startAt: fromLocalInput(eventForm.startAt) as string,
         endAt: fromLocalInput(eventForm.endAt),
+        bannerMediaId: bannerMediaId,
         isPublished: eventForm.isPublished,
         isFeatured: eventForm.isFeatured,
         ticketingEnabled: eventForm.ticketingEnabled,
@@ -794,6 +802,46 @@ const EventsAdmin = () => {
                 className={inputClass}
               />
             </div>
+            <div>
+              <span className={labelClass}>Banner image</span>
+              <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+                <div className="w-full sm:w-56 aspect-video rounded-xl bg-gray-100 overflow-hidden flex-shrink-0">
+                  {bannerPreview ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={bannerPreview}
+                      alt="Event banner preview"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-xs text-muted">
+                      No banner
+                    </div>
+                  )}
+                </div>
+                <div className="flex sm:flex-col gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowAssetPicker(true)}
+                    className="rounded-xl px-4 py-2 text-sm font-medium text-ink bg-gray-100 hover:bg-gray-200 transition-colors"
+                  >
+                    Choose banner
+                  </button>
+                  {bannerPreview && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBannerMediaId(null);
+                        setBannerPreview(null);
+                      }}
+                      className="rounded-xl px-4 py-2 text-sm font-medium text-ink bg-gray-100 hover:bg-red-50 hover:text-red-600 transition-colors"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="event-venue" className={labelClass}>
@@ -1103,6 +1151,18 @@ const EventsAdmin = () => {
           </div>
         </form>
       </CustomModal>
+
+      {/* Banner asset picker */}
+      <AssetPickerModal
+        show={showAssetPicker}
+        onHide={() => setShowAssetPicker(false)}
+        token={session?.token ?? ""}
+        onSelect={(asset) => {
+          setBannerMediaId(asset.id);
+          setBannerPreview(asset.url);
+          setShowAssetPicker(false);
+        }}
+      />
 
       <ConfirmDialog
         show={deletingEvent !== null}
