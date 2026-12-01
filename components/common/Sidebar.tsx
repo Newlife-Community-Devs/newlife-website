@@ -1,6 +1,7 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  CalendarDays,
   ChevronsLeft,
   ChevronsRight,
   Handshake,
@@ -42,6 +43,12 @@ const menuItems: MenuItem[] = [
     text: "Sermons",
     href: "/admin/sermons",
     roles: ["Admin", "ContentEditor"],
+  },
+  {
+    icon: CalendarDays,
+    text: "Events",
+    href: "/admin/events",
+    roles: ["Admin", "ContentEditor", "EventManager"],
   },
 ];
 

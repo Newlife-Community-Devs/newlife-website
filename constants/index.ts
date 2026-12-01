@@ -1,4 +1,4 @@
-import { EventData, Prayer, PrayerRequest } from "@/models";
+import { Prayer, PrayerRequest } from "@/models";
 
 export enum PAGE_URL {
   PRAYER_REQUEST = "",
@@ -18,32 +18,6 @@ export const PASTOR_IMAGE = {
   blurDataURL:
     "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/2wBDABMTExMTEyATEyAtICAgLT0tLS0tPU09PT09PU1dTU1NTU1NXV1dXV1dXV1wcHBwcHCDg4ODg5OTk5OTk5OTk5P/2wBDARcYGCUjJUAjI0CZaFVomZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZn/wAARCAAQAAsDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAwIF/8QAIhAAAgEEAQQDAAAAAAAAAAAAAQIDAAQRIQUSIjFRYXHh/8QAFAEBAAAAAAAAAAAAAAAAAAAAAv/EABcRAQEBAQAAAAAAAAAAAAAAAAEAAhH/2gAMAwEAAhEDEQA/AGjtbaeVGhjUxglW8evikHFWbdyZwScaFXxkUCw4hZjhtk6P0aynNsrspncYJ10/tLqTA0o3/9k=",
 } as const;
-
-
-export const events: EventData[] = [
-  {
-    id: 1,
-    preview: "FOP",
-    title: "Festival of Prayer(21 days)",
-    date: "November 17, 2025 - December 7, 2025",
-    time: "7:00 PM",
-    location: "Church Premises",
-    description:
-      "Special revival service to kick off the new year with spiritual renewal",
-    badge: "Upcoming Event",
-  },
-  {
-    id: 2,
-    preview: "Experience",
-    title: "Experience 2025",
-    date: "December 29, 2025 - December 30, 2026",
-    time: "7:00 pm",
-    location: "Church Premises",
-    description:
-      "Join us for our annual Easter celebration with worship, fellowship, and renewal",
-    badge: "Upcoming Event",
-  },
-];
 
 export const samplePrayers: Prayer[] = [
   {

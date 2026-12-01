@@ -1,17 +1,6 @@
 export type LayoutComponent = React.FC<{
   children: React.ReactNode;
 }>;
-export interface EventData {
-  id: number;
-  title: string;
-  preview: string;
-  date: string;
-  time: string;
-  location: string;
-  description: string;
-  badge: string;
-}
-
 export interface UserSession {
   email: string;
   name?: string;
@@ -57,6 +46,90 @@ export interface SermonSyncResult {
   added: number;
   updated: number;
   total: number;
+}
+
+export interface AdminTicketType {
+  id: string;
+  eventId: string;
+  name: string;
+  description: string | null;
+  price: number;
+  currency: string;
+  quantity: number;
+  maxPerOrder: number;
+  salesStartAt: string | null;
+  salesEndAt: string | null;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminEvent {
+  id: string;
+  slug: string;
+  title: string;
+  description: string | null;
+  venue: string | null;
+  startAt: string;
+  endAt: string | null;
+  bannerMediaId: string | null;
+  bannerUrl: string | null;
+  isPublished: boolean;
+  isFeatured: boolean;
+  ticketingEnabled: boolean;
+  createdAt: string;
+  updatedAt: string;
+  ticketTypes: AdminTicketType[];
+}
+
+export interface PublicEvent {
+  id: string;
+  slug: string;
+  title: string;
+  description: string | null;
+  venue: string | null;
+  startAt: string;
+  endAt: string | null;
+  bannerUrl: string | null;
+  isFeatured: boolean;
+  ticketingEnabled: boolean;
+}
+
+export interface PublicTicketType {
+  id: string;
+  name: string;
+  description: string | null;
+  price: number;
+  currency: string;
+  remaining: number;
+  maxPerOrder: number;
+  salesStartAt: string | null;
+  salesEndAt: string | null;
+  isOnSale: boolean;
+}
+
+export interface EventUpsertPayload {
+  title: string;
+  slug?: string | null;
+  description?: string | null;
+  venue?: string | null;
+  startAt: string;
+  endAt?: string | null;
+  bannerMediaId?: string | null;
+  isPublished: boolean;
+  isFeatured: boolean;
+  ticketingEnabled: boolean;
+}
+
+export interface TicketTypeUpsertPayload {
+  name: string;
+  description?: string | null;
+  price: number;
+  quantity: number;
+  maxPerOrder: number;
+  salesStartAt?: string | null;
+  salesEndAt?: string | null;
+  isActive: boolean;
 }
 export interface Prayer {
   id: string;

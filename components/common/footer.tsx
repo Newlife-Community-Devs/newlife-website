@@ -24,7 +24,7 @@ const Footer = () => {
                 { label: "Ministries", href: "#" },
                 { label: "Sermons", href: "/sermons" },
                 { label: "Stories", href: "#" },
-                { label: "Events", href: "#" },
+                { label: "Events", href: "/events" },
                 { label: "Contact", href: "#" },
               ].map((link) => (
                 <Link
