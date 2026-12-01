@@ -16,39 +16,54 @@ import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { PAGE_URL } from "@/constants";
+import useUserSession from "@/hooks/useUserSession";
 
-const menuItems = [
+type MenuItem = {
+  icon: React.ComponentType<{ className?: string }>;
+  text: string;
+  href: string;
+  roles?: string[];
+};
+
+const menuItems: MenuItem[] = [
   {
     icon: LayoutDashboard,
     text: "Dashboard",
-    href: "/prayer-request/admin/dashboard",
+    href: "/admin/dashboard",
   },
   {
     icon: Handshake,
     text: "Prayers",
-    href: "/prayer-request/admin/prayer-wall",
+    href: "/admin/prayer-wall",
   },
 ];
 
 const SidebarNav = ({
   collapsed,
   pathname,
+  roles,
 }: {
   collapsed: boolean;
   pathname: string;
+  roles: string[];
 }) => (
   <nav className="flex flex-col gap-2 flex-1 w-full" aria-label="Admin menu">
-    {menuItems.map((item) => (
-      <NavItem
-        key={item.text}
-        text={item.text}
-        href={item.href}
-        isActive={pathname === item.href}
-        isOpen={!collapsed}
-      >
-        <item.icon className="w-5 h-5" />
-      </NavItem>
-    ))}
+    {menuItems
+      .filter(
+        (item) =>
+          !item.roles || item.roles.some((role) => roles.includes(role)),
+      )
+      .map((item) => (
+        <NavItem
+          key={item.text}
+          text={item.text}
+          href={item.href}
+          isActive={pathname === item.href}
+          isOpen={!collapsed}
+        >
+          <item.icon className="w-5 h-5" />
+        </NavItem>
+      ))}
   </nav>
 );
 
@@ -57,8 +72,8 @@ const LogoutButton = ({ collapsed }: { collapsed: boolean }) => {
   return (
     <button
       onClick={() =>
-        signOut({ callbackUrl: "/prayer-request/admin" }).then(() => {
-          router.push("/prayer-request/admin");
+        signOut({ callbackUrl: PAGE_URL.ADMIN_LOGIN }).then(() => {
+          router.push(PAGE_URL.ADMIN_LOGIN);
         })
       }
       title={collapsed ? "Logout" : undefined}
@@ -78,6 +93,8 @@ const Sidebar = () => {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const { session } = useUserSession();
+  const roles = session?.roles ?? [];
 
   return (
     <>
@@ -140,7 +157,7 @@ const Sidebar = () => {
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <SidebarNav collapsed={false} pathname={pathname} />
+              <SidebarNav collapsed={false} pathname={pathname} roles={roles} />
               <div className="border-t border-gray-100 pt-2 mt-2">
                 <LogoutButton collapsed={false} />
               </div>
@@ -173,7 +190,7 @@ const Sidebar = () => {
           </Link>
         </div>
 
-        <SidebarNav collapsed={collapsed} pathname={pathname} />
+        <SidebarNav collapsed={collapsed} pathname={pathname} roles={roles} />
 
         <div className="border-t border-gray-100 pt-2 mt-2 flex flex-col gap-1">
           <LogoutButton collapsed={collapsed} />

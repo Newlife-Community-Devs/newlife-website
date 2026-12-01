@@ -7,7 +7,7 @@ export default async function layout({
 }: Readonly<{ children: React.ReactNode }>) {
   const session = await getUserSession()
   if (session?.email) {
-    redirect("/prayer-request/admin/dashboard", RedirectType.replace)
+    redirect("/admin/dashboard", RedirectType.replace)
   }
   return <>{children}</>
 }

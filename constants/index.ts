@@ -2,7 +2,7 @@ import { EventData, Prayer, PrayerRequest } from "@/models";
 
 export enum PAGE_URL {
   PRAYER_REQUEST = "",
-  ADMIN_LOGIN = "/prayer-request/admin/",
+  ADMIN_LOGIN = "/admin",
   HOME = "/"
 }
 // Base URL of newlife-community-apis. Defaults to the Render deployment;

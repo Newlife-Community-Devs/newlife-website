@@ -21,6 +21,15 @@ export interface UserSession {
   tokenExpiresAt: string;
   expires: string;
 }
+
+export interface PagedResult<T> {
+  items: T[];
+  page: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
+  hasMore: boolean;
+}
 export interface Prayer {
   id: string;
   user: {

@@ -55,7 +55,7 @@ const Login = () => {
 
       if (result?.ok) {
         // Authentication successful
-        router.push("/prayer-request/admin/dashboard");
+        router.push("/admin/dashboard");
         return;
       }
 

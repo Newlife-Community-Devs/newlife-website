@@ -128,10 +128,12 @@ Run `pnpm lint && pnpm build` before opening a pull request.
 | `/about-us` | Public | About the church, pastor, and affiliation |
 | `/prayer-request` | Public | Prayer request landing page with the request modal |
 | `/prayer-request/wall` | Public | Public prayer wall |
-| `/prayer-request/admin` | Public | Admin sign-in |
-| `/prayer-request/admin/dashboard` | Authenticated | Stats and prayer requests table |
-| `/prayer-request/admin/prayer-wall` | Authenticated | Prayer wall inside the admin shell |
+| `/admin` | Public | Admin sign-in |
+| `/admin/dashboard` | Authenticated | Stats and prayer requests table |
+| `/admin/prayer-wall` | Authenticated | Prayer wall inside the admin shell |
 | `/api/auth/[...nextauth]` | — | NextAuth route handler |
+
+Legacy `/prayer-request/admin/*` URLs 308-redirect to their `/admin/*` equivalents (see `next.config.ts`).
 
 Admin routes are guarded by `proxy.ts` (Next.js 16's middleware). Unauthenticated requests are redirected to `/api/auth/signin` with a `callbackUrl`, which resolves to the admin sign-in page.
 
@@ -142,10 +144,10 @@ Admin routes are guarded by `proxy.ts` (Next.js 16's middleware). Unauthenticate
 ├── app/                          # App Router
 │   ├── (landing)/                # Home page route group
 │   ├── about-us/                 # About page + metadata
-│   ├── prayer-request/           # Prayer request, wall, and admin routes
-│   │   └── admin/
-│   │       ├── (login)/          # Sign-in route group
-│   │       └── (dashboard)/      # Authenticated shell (sidebar layout)
+│   ├── prayer-request/           # Prayer request and wall routes
+│   ├── admin/                    # Admin shell (CMS)
+│   │   ├── (login)/               # Sign-in route group
+│   │   └── (dashboard)/           # Authenticated shell (sidebar layout)
 │   ├── api/auth/[...nextauth]/   # NextAuth handler
 │   ├── globals.css               # Tailwind import + design tokens
 │   └── layout.tsx                # Root layout, fonts, session provider
@@ -172,12 +174,12 @@ Public pages are server components that export metadata for SEO. Interactive sec
 ### Authentication flow
 
 ```text
-Login form (/prayer-request/admin)
+Login form (/admin)
   → signIn("credentials")
   → NextAuth authorize()
   → POST {BACKEND_URL}/auth/token (OAuth2 password form)
   → JWT session cookie (24h)
-  → proxy.ts guards /prayer-request/admin/*
+  → proxy.ts guards /admin/*
 ```
 
 Auth options live in `services/auth.ts`. The backend URL is defined there and in `constants/index.ts` (`API_BASE_URL.PRAYER`).
